@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Build, Break &amp; Launch Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="logo">⬢</span> TUMBLEWORKS <em>build · break · launch</em></div>
+    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+    <div id="simcontrols">
+      <button id="btnPlay" title="Pause / resume simulation (Space)">⏸ Pause</button>
+      <button id="btnClear" title="Clear all built parts">🗑 Clear</button>
+      <button id="btnReset" title="Reset to the starter scene">↺ Reset</button>
+    </div>
+  </header>
+  <div id="mid">
+    <aside id="side">
+      <section id="challengePanel">
+        <h2>🏗 Build Challenges</h2>
+        <div id="challengeList"></div>
+        <p id="challengeHint">Pick a challenge, build with the toolbar, then press its TEST button.</p>
+      </section>
+      <section id="scorePanel">
+        <h2>📋 Build Report</h2>
+        <div id="scoreBoard">No test run yet. Build something, then test it.</div>
+        <ul id="statsList"></ul>
+      </section>
+      <section id="helpPanel">
+        <h2>🎮 How to play</h2>
+        <ul>
+          <li><b>Drag</b> a tool from the top bar, then drag on the yard to place it.</li>
+          <li><b>Drag a part</b> to move it, <b>drag its corner</b> to rotate.</li>
+          <li><b>Right-click</b> a part to delete it. <b>Scroll</b> to spin the ghost.</li>
+          <li><b>Space</b> pause · <b>G</b> gravity flip · <b>W</b> wind gust · <b>1–9</b> tools.</li>
+          <li>Rockets fire with <b>F</b> when selected, or click their flame button.</li>
+          <li><b>Bomb</b> drops a heavy ball — stress-test your tower or bridge.</li>
+        </ul>
+      </section>
+    </aside>
+    <main id="stage">
+      <canvas id="game" width="1280" height="720" aria-label="Tumbleworks physics sandbox: build structures, vehicles and rockets, then watch them collapse, drive and fly"></canvas>
+      <div id="toast"></div>
+      <div id="banner"></div>
+    </main>
+  </div>
+  <footer id="statusbar">
+    <span id="statusParts">0 parts</span><span id="statusFps">60 fps</span>
+    <span id="statusGravity">Gravity 9.8 ↓</span><span id="statusWind">Wind calm</span>
+    <span id="statusHint">Tip: planks + rope make a bridge. Wheels + a plank make a cart.</span>
+  </footer>
+</div>
+<p id="srStatus" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
